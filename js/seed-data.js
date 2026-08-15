@@ -1,0 +1,121 @@
+// Fallback seed data, used only if the AJAX-style fetch of data/events.json fails
+// (e.g. when the page is opened directly with file:// instead of a local server).
+window.SEED_EVENTS = [
+  {
+    "id": "evt-1001",
+    "title": "Intro to Machine Learning",
+    "description": "A hands-on workshop covering the basics of supervised learning, using Python and scikit-learn. No prior ML experience needed, but bring a laptop with Python 3 installed.",
+    "category": "Workshop",
+    "department": "Computer Science",
+    "date": "2026-09-15",
+    "time": "14:00",
+    "location": "Building A, Room 204",
+    "capacity": 40,
+    "organizerName": "Prof. Lena Ahrens",
+    "createdAt": "2026-08-01T09:00:00.000Z"
+  },
+  {
+    "id": "evt-1002",
+    "title": "Resume & LinkedIn Clinic",
+    "description": "Drop in for a 15-minute one-on-one review of your resume and LinkedIn profile with a career advisor from the Career Center. Walk-ins welcome, but registering reserves your slot.",
+    "category": "Career",
+    "department": "Student Affairs",
+    "date": "2026-09-18",
+    "time": "10:00",
+    "location": "Student Center, Room 12",
+    "capacity": 25,
+    "organizerName": "Career Services Office",
+    "createdAt": "2026-08-01T09:05:00.000Z"
+  },
+  {
+    "id": "evt-1003",
+    "title": "Welcome Back BBQ",
+    "description": "Kick off the semester with free food, music, and games on the campus lawn. Open to all students, staff, and faculty. Vegetarian and vegan options available.",
+    "category": "Social",
+    "department": "Student Affairs",
+    "date": "2026-09-12",
+    "time": "17:30",
+    "location": "Main Quad",
+    "capacity": 200,
+    "organizerName": "Career Services Office",
+    "createdAt": "2026-08-01T09:10:00.000Z"
+  },
+  {
+    "id": "evt-1004",
+    "title": "UX Research Methods Seminar",
+    "description": "An overview of qualitative and quantitative UX research methods, from user interviews to A/B testing, taught through real project case studies from local startups.",
+    "category": "Seminar",
+    "department": "Design",
+    "date": "2026-09-22",
+    "time": "13:00",
+    "location": "Design Building, Studio 3",
+    "capacity": 30,
+    "organizerName": "Prof. Julia Vogt",
+    "createdAt": "2026-08-01T09:15:00.000Z"
+  },
+  {
+    "id": "evt-1005",
+    "title": "Intramural Volleyball Kickoff",
+    "description": "Sign up as an individual or bring a team of six. Games run every Wednesday evening through November. No experience required, just bring sneakers and enthusiasm.",
+    "category": "Sports",
+    "department": "Student Affairs",
+    "date": "2026-09-16",
+    "time": "18:00",
+    "location": "Sports Hall 2",
+    "capacity": 60,
+    "organizerName": "Athletics Office",
+    "createdAt": "2026-08-01T09:20:00.000Z"
+  },
+  {
+    "id": "evt-1006",
+    "title": "Startup Pitch Night",
+    "description": "Watch student teams pitch their startup ideas to a panel of local investors and alumni. Audience Q&A and networking reception with light refreshments follow.",
+    "category": "Career",
+    "department": "Business & Economics",
+    "date": "2026-10-02",
+    "time": "18:30",
+    "location": "Business Building, Auditorium",
+    "capacity": 120,
+    "organizerName": "Prof. Marcus Feldt",
+    "createdAt": "2026-08-01T09:25:00.000Z"
+  },
+  {
+    "id": "evt-1007",
+    "title": "Web Security Fundamentals",
+    "description": "A practical look at common web vulnerabilities such as XSS and SQL injection, how to spot them in code review, and how to defend against them in modern web applications.",
+    "category": "Workshop",
+    "department": "Computer Science",
+    "date": "2026-09-29",
+    "time": "15:00",
+    "location": "Building A, Room 118",
+    "capacity": 35,
+    "organizerName": "Prof. Lena Ahrens",
+    "createdAt": "2026-08-01T09:30:00.000Z"
+  },
+  {
+    "id": "evt-1008",
+    "title": "International Culture Fair",
+    "description": "Student cultural associations host food, performances, and craft stalls celebrating the diversity of our campus community. Free entry, all welcome.",
+    "category": "Culture",
+    "department": "Student Affairs",
+    "date": "2026-10-10",
+    "time": "12:00",
+    "location": "Main Quad",
+    "capacity": 300,
+    "organizerName": "Career Services Office",
+    "createdAt": "2026-08-01T09:35:00.000Z"
+  },
+  {
+    "id": "evt-1009",
+    "title": "Structural Engineering Site Visit",
+    "description": "A guided tour of an active construction site downtown, focused on structural load paths and materials. Safety vests and boots provided; register early, spots are limited.",
+    "category": "Seminar",
+    "department": "Engineering",
+    "date": "2026-10-06",
+    "time": "09:00",
+    "location": "Meet at Building C Lobby",
+    "capacity": 20,
+    "organizerName": "Prof. Julia Vogt",
+    "createdAt": "2026-08-01T09:40:00.000Z"
+  }
+];

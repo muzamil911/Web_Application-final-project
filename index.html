@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browse Events · Campus Updates · HTW Berlin</title>
+<meta name="description" content="Browse and search HTW Berlin campus events and workshops." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="file-protocol-warning" class="file-protocol-warning" role="alert">
+  ⚠️ You're opening this file directly, so your login may not carry over between pages.
+  Serve it locally instead — run <code>python3 -m http.server</code> in this folder, then open
+  <code>http://localhost:8000</code>.
+</div>
+<script>
+  if (window.location.protocol === "file:") {
+    document.getElementById("file-protocol-warning").style.display = "block";
+  }
+</script>
+<header id="site-topbar" class="topbar"></header>
+<div id="role-banner" class="role-banner"></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-body">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+  <main class="main-content">
+    <div class="container">
+
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">All departments · Fall 2026</span>
+          <h1>Browse events &amp; workshops</h1>
+          <p>Search what's happening on campus, filter by date, category, or department, and register in a few clicks.</p>
+        </div>
+        <div id="create-event-cta" style="display:none;">
+          <a href="event-form.html?mode=create" class="btn btn-primary">+ Create event</a>
+        </div>
+      </div>
+
+      <form id="filter-form" class="filter-bar" role="search" aria-label="Filter events">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input type="search" id="search-input" name="search" placeholder="Title or keyword…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="date-from-input">From date</label>
+          <input type="date" id="date-from-input" name="dateFrom" />
+        </div>
+        <div class="field">
+          <label for="category-select">Category</label>
+          <select id="category-select" name="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="department-select">Department</label>
+          <select id="department-select" name="department">
+            <option value="">All departments</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" name="sort">
+            <option value="date-asc">Soonest first</option>
+            <option value="title-asc">Title A–Z</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="clear-filters-btn" class="visually-hidden">Clear filters</label>
+          <button type="button" id="clear-filters-btn" class="btn btn-outline">Clear</button>
+        </div>
+      </form>
+
+      <p id="results-count" class="helper-text" style="margin-bottom:14px;" aria-live="polite"></p>
+
+      <section id="event-list" class="event-grid" aria-label="Event results"></section>
+
+      <template id="empty-state-template">
+        <div class="empty-state">
+          <h3>No events match those filters</h3>
+          <p>Try clearing a filter or searching a different keyword.</p>
+        </div>
+      </template>
+
+      <template id="event-card-template">
+        <article class="event-card">
+          <div class="card-top">
+            <span class="cat-label"></span>
+            <span class="dept-label"></span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#"></a></h3>
+            <div class="meta-row date-row">🗓 <span class="date-text"></span></div>
+            <div class="meta-row loc-row">📍 <span class="loc-text"></span></div>
+          </div>
+          <div class="card-footer">
+            <span class="pill-slot"></span>
+            <a class="btn btn-outline btn-sm" href="#">View details</a>
+          </div>
+        </article>
+      </template>
+
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">Campus Updates — a Module B10 final project at HTW Berlin. All data is stored locally in your browser.</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/jquery.min.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/seed-data.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

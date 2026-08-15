@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My registrations · Campus Updates · HTW Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="file-protocol-warning" class="file-protocol-warning" role="alert">
+  ⚠️ You're opening this file directly, so your login may not carry over between pages.
+  Serve it locally instead — run <code>python3 -m http.server</code> in this folder, then open
+  <code>http://localhost:8000</code>.
+</div>
+<script>
+  if (window.location.protocol === "file:") {
+    document.getElementById("file-protocol-warning").style.display = "block";
+  }
+</script>
+<header id="site-topbar" class="topbar"></header>
+<div id="role-banner" class="role-banner"></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-body">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">Student space</span>
+          <h1>My registrations</h1>
+          <p>Everything you've signed up for. Cancel or update your notes any time before the event.</p>
+        </div>
+      </div>
+
+      <div id="registration-list"></div>
+
+      <template id="empty-registrations-template">
+        <div class="empty-state">
+          <h3>You haven't registered for anything yet</h3>
+          <p><a href="index.html">Browse events</a> and register for the ones you're interested in.</p>
+        </div>
+      </template>
+
+      <template id="registration-card-template">
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div>
+              <span class="eyebrow event-when"></span>
+              <h3><a class="event-link" href="#"></a></h3>
+              <p class="helper-text event-location" style="margin:0;"></p>
+            </div>
+            <div class="actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm edit-notes-btn">Edit notes</button>
+              <button type="button" class="btn btn-danger btn-sm cancel-btn">Cancel</button>
+            </div>
+          </div>
+          <div class="dash-card-body notes-view">
+            <p class="helper-text notes-text"></p>
+          </div>
+          <div class="dash-card-body notes-edit">
+            <div class="field">
+              <label>Notes for the admin</label>
+              <textarea class="notes-textarea" maxlength="300"></textarea>
+              <div class="error-msg" role="alert"></div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-green btn-sm save-notes-btn">Save notes</button>
+              <button type="button" class="btn btn-outline btn-sm cancel-edit-btn">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">Campus Updates — a Module B10 final project at HTW Berlin.</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/jquery.min.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/seed-data.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/student-dashboard.js"></script>
+</body>
+</html>

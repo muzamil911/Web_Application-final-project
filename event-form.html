@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create or edit event · Campus Updates · HTW Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="file-protocol-warning" class="file-protocol-warning" role="alert">
+  ⚠️ You're opening this file directly, so your login may not carry over between pages.
+  Serve it locally instead — run <code>python3 -m http.server</code> in this folder, then open
+  <code>http://localhost:8000</code>.
+</div>
+<script>
+  if (window.location.protocol === "file:") {
+    document.getElementById("file-protocol-warning").style.display = "block";
+  }
+</script>
+<header id="site-topbar" class="topbar"></header>
+<div id="role-banner" class="role-banner"></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-body">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+  <main class="main-content">
+    <div class="container">
+      <p style="margin-bottom:14px;"><a href="organizer-dashboard.html">&larr; Back to my dashboard</a></p>
+
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">Admin tools</span>
+          <h1 id="form-title">Create event</h1>
+          <p>Fields marked required must be filled in before you can save.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:760px;">
+        <form id="event-form" novalidate>
+          <div class="form-grid two-col">
+
+            <div class="field field-full">
+              <label for="f-title">Event title <span aria-hidden="true">*</span></label>
+              <input type="text" id="f-title" name="title" maxlength="100" required />
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field field-full">
+              <label for="f-description">Description <span aria-hidden="true">*</span></label>
+              <textarea id="f-description" name="description" maxlength="1000" required></textarea>
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-category">Category <span aria-hidden="true">*</span></label>
+              <select id="f-category" name="category" required>
+                <option value="">Select a category…</option>
+              </select>
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-department">Department <span aria-hidden="true">*</span></label>
+              <select id="f-department" name="department" required>
+                <option value="">Select a department…</option>
+              </select>
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-date">Date <span aria-hidden="true">*</span></label>
+              <input type="date" id="f-date" name="date" required />
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-time">Time <span aria-hidden="true">*</span></label>
+              <input type="time" id="f-time" name="time" required />
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-location">Location <span aria-hidden="true">*</span></label>
+              <input type="text" id="f-location" name="location" maxlength="120" required />
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-capacity">Capacity (max attendees) <span aria-hidden="true">*</span></label>
+              <input type="number" id="f-capacity" name="capacity" min="1" step="1" required />
+              <div class="error-msg" role="alert"></div>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-blue" id="save-btn">Save event</button>
+            <a href="organizer-dashboard.html" class="btn btn-outline">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">Campus Updates — a Module B10 final project at HTW Berlin.</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/jquery.min.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/seed-data.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/event-form.js"></script>
+</body>
+</html>

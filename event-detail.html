@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Event details · Campus Updates · HTW Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="file-protocol-warning" class="file-protocol-warning" role="alert">
+  ⚠️ You're opening this file directly, so your login may not carry over between pages.
+  Serve it locally instead — run <code>python3 -m http.server</code> in this folder, then open
+  <code>http://localhost:8000</code>.
+</div>
+<script>
+  if (window.location.protocol === "file:") {
+    document.getElementById("file-protocol-warning").style.display = "block";
+  }
+</script>
+<header id="site-topbar" class="topbar"></header>
+<div id="role-banner" class="role-banner"></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-body">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+  <main class="main-content">
+    <div class="container">
+
+      <p style="margin-bottom:14px;"><a href="index.html">&larr; Back to all events</a></p>
+
+      <div id="not-found" class="empty-state" style="display:none;">
+        <h3>Event not found</h3>
+        <p>This event may have been removed. <a href="index.html">Browse all events</a>.</p>
+      </div>
+
+      <div id="event-content" style="display:none;">
+        <div class="detail-layout">
+
+          <div>
+            <div class="panel panel-accent-top" id="event-panel">
+              <span class="eyebrow" id="event-eyebrow"></span>
+              <h1 id="event-title"></h1>
+              <div class="meta-row" style="margin-bottom:12px;" id="event-meta"></div>
+
+              <div class="detail-facts">
+                <div class="detail-fact"><span class="eyebrow">Date</span><div class="value" id="fact-date"></div></div>
+                <div class="detail-fact"><span class="eyebrow">Time</span><div class="value" id="fact-time"></div></div>
+                <div class="detail-fact"><span class="eyebrow">Location</span><div class="value" id="fact-location"></div></div>
+                <div class="detail-fact"><span class="eyebrow">Capacity</span><div class="value" id="fact-capacity"></div></div>
+              </div>
+
+              <h3>About this event</h3>
+              <p id="event-description"></p>
+              <p class="helper-text">Organized by <span id="event-organizer"></span></p>
+            </div>
+
+            <div class="panel" id="registrants-panel" style="display:none; margin-top:16px;">
+              <div class="dash-card-head" style="padding:0;">
+                <h3 style="margin:0;">Registered students</h3>
+                <span class="pill pill-ok" id="registrant-count"></span>
+              </div>
+              <div id="registrant-list" style="margin-top:10px;"></div>
+              <p id="no-registrants" class="helper-text" style="display:none;">No one has registered yet.</p>
+            </div>
+          </div>
+
+          <div>
+            <!-- Guest: prompt to log in -->
+            <div class="panel" id="guest-panel" style="display:none;">
+              <h3>Want to register?</h3>
+              <p>Log in as a student to save your spot at this event.</p>
+              <a href="login.html" class="btn btn-green btn-block">Log in as student</a>
+            </div>
+
+            <!-- Student: register or manage existing registration -->
+            <div class="panel" id="student-panel" style="display:none;">
+              <h3 id="student-panel-title">Register for this event</h3>
+              <p id="spots-note" class="helper-text"></p>
+
+              <form id="register-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="reg-name">Full name</label>
+                    <input type="text" id="reg-name" name="name" required />
+                    <div class="error-msg" role="alert"></div>
+                  </div>
+                  <div class="field">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" required />
+                    <div class="error-msg" role="alert"></div>
+                  </div>
+                  <div class="field">
+                    <label for="reg-notes">Notes for the admin (optional)</label>
+                    <textarea id="reg-notes" name="notes" maxlength="300" placeholder="Dietary restrictions, accessibility needs, questions…"></textarea>
+                    <div class="error-msg" role="alert"></div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-green" id="register-submit-btn">Register</button>
+                </div>
+              </form>
+
+              <div id="already-registered" style="display:none;">
+                <p>✅ You're registered for this event.</p>
+                <button type="button" class="btn btn-outline btn-block" id="edit-registration-btn">Edit my notes</button>
+                <button type="button" class="btn btn-danger btn-block" id="cancel-registration-btn" style="margin-top:8px;">Cancel my registration</button>
+              </div>
+            </div>
+
+            <!-- Admin (owner): manage event -->
+            <div class="panel" id="owner-panel" style="display:none;">
+              <h3>Manage this event</h3>
+              <p class="helper-text">You created this event, so only you can edit or remove it.</p>
+              <a href="#" class="btn btn-blue btn-block" id="edit-event-link">Edit event</a>
+              <button type="button" class="btn btn-danger btn-block" id="delete-event-btn" style="margin-top:8px;">Delete event</button>
+            </div>
+
+            <!-- Admin (not owner): read-only note -->
+            <div class="panel" id="other-organizer-panel" style="display:none;">
+              <h3>Managed by another admin</h3>
+              <p class="helper-text">You can view this event, but only <span id="other-owner-name"></span> can edit or remove it.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">Campus Updates — a Module B10 final project at HTW Berlin.</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/jquery.min.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/seed-data.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/event-detail.js"></script>
+</body>
+</html>

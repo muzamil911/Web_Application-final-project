@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log in · Campus Updates · HTW Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="file-protocol-warning" class="file-protocol-warning" role="alert">
+  ⚠️ You're opening this file directly, so your login may not carry over between pages.
+  Serve it locally instead — run <code>python3 -m http.server</code> in this folder, then open
+  <code>http://localhost:8000</code>.
+</div>
+<script>
+  if (window.location.protocol === "file:") {
+    document.getElementById("file-protocol-warning").style.display = "block";
+  }
+</script>
+<header id="site-topbar" class="topbar"></header>
+<div id="role-banner" class="role-banner"></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-body">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="login-wrap">
+        <span class="eyebrow">Front-end role switch — no password needed</span>
+        <h1>Who's browsing today?</h1>
+        <p id="required-note" class="helper-text" style="display:none;"></p>
+
+        <div class="role-tiles" role="radiogroup" aria-label="Choose how to log in">
+          <div class="role-tile" data-role="student" tabindex="0" role="radio" aria-checked="false">
+            <span class="tile-icon" aria-hidden="true">🎓</span>
+            <h3>Student Login</h3>
+            <p>Browse, register for events, and manage your sign-ups.</p>
+          </div>
+          <div class="role-tile" data-role="admin" tabindex="0" role="radio" aria-checked="false">
+            <span class="tile-icon" aria-hidden="true">🛠️</span>
+            <h3>Admin Login</h3>
+            <p>Publish events for your department and manage registrants.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <form id="login-form" novalidate>
+            <div id="student-fields" style="display:none;">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="l-student-name">Full name</label>
+                  <input type="text" id="l-student-name" name="studentName" />
+                  <div class="error-msg" role="alert"></div>
+                </div>
+                <div class="field">
+                  <label for="l-student-email">Email</label>
+                  <input type="email" id="l-student-email" name="studentEmail" placeholder="you@htw-berlin.de" />
+                  <div class="error-msg" role="alert"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="organizer-fields" style="display:none;">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="l-org-name">Admin / department contact name</label>
+                  <input type="text" id="l-org-name" name="orgName" />
+                  <div class="error-msg" role="alert"></div>
+                </div>
+                <div class="field">
+                  <label for="l-org-department">Department</label>
+                  <select id="l-org-department" name="orgDepartment">
+                    <option value="">Select a department…</option>
+                  </select>
+                  <div class="error-msg" role="alert"></div>
+                </div>
+              </div>
+              <p class="helper-text">Tip: log in as <strong>Prof. Lena Ahrens</strong> or <strong>Prof. Julia Vogt</strong> to manage the sample events already seeded for those admins — or use any other name to create your own.</p>
+            </div>
+
+            <p id="choose-tile-note" class="helper-text">Pick Student or Admin above to continue.</p>
+
+            <div class="form-actions" id="login-submit-wrap" style="display:none;">
+              <button type="submit" class="btn btn-primary btn-block">Continue</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="guest-continue">
+          <a href="index.html">Just want to look around? Continue as guest &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">Campus Updates — a Module B10 final project at HTW Berlin. This is a simulated login for demo purposes only; nothing is sent to a server.</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/jquery.min.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/seed-data.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
